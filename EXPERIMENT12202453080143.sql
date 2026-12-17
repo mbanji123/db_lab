@@ -1,0 +1,16 @@
+USE score_lab;
+SET @sid = 1;
+SET @name = NULL, @major = NULL;
+SELECT sname, major INTO @name, @major
+FROM students WHERE sid = @sid;
+SELECT @sid AS sid, @name AS student_name, @major AS major;
+SET @sid = 999;
+SELECT sname, major INTO @name, @major
+FROM students WHERE sid = @sid;
+SHOW WARNINGS;
+SELECT @sid AS requested_id, @name AS old_name, @major AS old_major;
+CALL e12_lookup(1);
+CALL e12_lookup(999);
+SELECT sid, score FROM scores WHERE cid = 101 ORDER BY sid;
+CALL e12_course(101);
+CALL e12_course(999);
